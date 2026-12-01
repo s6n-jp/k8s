@@ -15,5 +15,29 @@
     "fileMatch": [
       "^apps/.+\\.yaml$"
     ]
-  }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update image tags annotated with a `# renovate:` comment",
+      "managerFilePatterns": [
+        "/^apps/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>\\S+?)(?: versioning=(?<versioning>\\S+?))?\\s+tag: ['\"]?(?<currentValue>[^'\"\\s]+)['\"]?"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Argo CD OCI source has the chart name in repoURL already, so Renovate duplicates it",
+      "matchManagers": [
+        "argocd"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/immich-app/immich-charts/immich/immich"
+      ],
+      "overridePackageName": "ghcr.io/immich-app/immich-charts/immich"
+    }
+  ]
 }
