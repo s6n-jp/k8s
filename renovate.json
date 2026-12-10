@@ -6,6 +6,12 @@
     ":semanticCommitTypeAll(build)",
     ":disableRateLimiting"
   ],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* * * * 1"],
+  "updateNotScheduled": false,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "internalChecksFilter": "strict",
   "argocd": {
     "fileMatch": [
       "^apps/.+/app\\.yaml$"
